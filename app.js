@@ -392,22 +392,16 @@
   els.categoryNav.addEventListener('click', event => {
     const btn = event.target.closest('.cat-btn'); if (!btn) return;
     const next = btn.dataset.cat;
-    if (activeCategory === next) return;
-    const previousScrollY = window.scrollY;
-    const previousScrollX = window.scrollX;
-    // Switching category changes how many cards are rendered. Clear any previous
-    // height reservation first so we measure the new natural document height.
+    // Category buttons are navigation controls: every click (including clicking
+    // the already active category again) shows that list and jumps to its first card.
     els.itemsRoot.style.paddingBottom = '';
-    activeCategory = next; renderNavigation(); renderChecklist(true);
-    // Never scroll the page to the checklist heading on category click.
-    // If the shorter category list reduces the document height below the
-    // current viewport position, reserve just enough space to keep the exact
-    // scroll offset. The reservation is removed on the next category switch.
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const missingHeight = previousScrollY - maxScroll;
-    if (missingHeight > 0) els.itemsRoot.style.paddingBottom = `${Math.ceil(missingHeight)}px`;
-    if (window.scrollY !== previousScrollY || window.scrollX !== previousScrollX) {
-      window.scrollTo({ top: previousScrollY, left: previousScrollX, behavior: 'instant' });
+    activeCategory = next; renderNavigation(); renderChecklist(false);
+    const header = $('.site-header');
+    const headerOffset = (header ? header.offsetHeight : 78) + 16;
+    const firstCard = els.itemsRoot.querySelector('.category-block');
+    if (firstCard) {
+      const targetY = Math.max(0, firstCard.getBoundingClientRect().top + window.scrollY - headerOffset);
+      window.scrollTo({ top: targetY, left: 0, behavior: 'instant' });
     }
     const activeButton = els.categoryNav.querySelector(`.cat-btn[data-cat="${next}"]`);
     if (activeButton) activeButton.focus({ preventScroll: true });
