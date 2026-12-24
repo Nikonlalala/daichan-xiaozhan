@@ -1,0 +1,11 @@
+{
+  "name": "待产小站 · 35周待产包清单",
+  "short_name": "待产小站",
+  "description": "为准父母准备的 35 周待产包互动清单与使用流程，进度仅保存在本机浏览器。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF5EC",
+  "theme_color": "#183C35",
+  "icons": [{"src":"./favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+}

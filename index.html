@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183C35">
+  <meta name="description" content="孕35周待产包在线清单：按证件、妈妈、宝宝、陪产与居家分类，逐项勾选准备进度，自动保存在当前浏览器。">
+  <title>待产小站 · 35周待产包清单与使用流程</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#checklist">跳到待产清单</a>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="待产小站，回到顶部">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M24 37.5C15.8 32.4 9.5 27.4 9.5 19.8A8.2 8.2 0 0 1 24 15a8.2 8.2 0 0 1 14.5 4.8c0 7.6-6.3 12.6-14.5 17.7Z" fill="#F6BEA4"/><path d="M24 32.2c-4.7-3-8.3-6-8.3-10.6M24 32.2c4.7-3 8.3-6 8.3-10.6" stroke="#183C35" stroke-width="2.3" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-text"><strong>待产小站</strong><small>35周 · 从容准备</small></span>
+      </a>
+      <nav class="main-nav" aria-label="主要导航">
+        <a href="#checklist">准备清单</a>
+        <a href="#flow">使用流程</a>
+        <a href="#alerts">入院信号</a>
+        <a href="#sources">资料依据</a>
+      </nav>
+      <div class="header-actions">
+        <span class="save-state" id="saveState"><i></i><span>进度自动保存</span></span>
+        <a class="header-progress" href="#checklist" aria-label="查看核心准备进度">
+          <span class="mini-ring" id="headerRing"><b id="headerPct">0%</b></span>
+          <span class="header-progress-text"><small>核心准备度</small><strong id="headerCount">0 / 45 项</strong></span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span>孕 35 周整 · 建议本周启动装箱</p>
+          <h1 id="heroTitle">把待产包，<br>装成一份<span class="marker">从容<svg viewBox="0 0 210 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12C46 3 101 3 207 9" stroke="#E99073" stroke-width="6" stroke-linecap="round" fill="none"/></svg></span>。</h1>
+          <p class="hero-lead">还有不到一个月就要和宝宝见面。不用一次买齐所有东西——先备好证件和入院必需品，再把产后与居家用品分箱放好，需要时家人也能一眼找到。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#checklist"><span>开始整理清单</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="btn btn-ghost" href="#flow"><span>先看怎么用</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v11m-4-4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <ul class="hero-notes" aria-label="清单特点">
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5 8.4 14 15.3 6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>勾选进度本机保存，刷新不丢</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5 8.4 14 15.3 6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>按场景分袋，陪产家人也会用</li>
+          </ul>
+        </div>
+
+        <div class="hero-art" aria-label="孕35周，建议本周开始准备；36周前完成基础装箱">
+          <div class="art-sun"></div>
+          <div class="art-ring ring-one"></div>
+          <div class="art-ring ring-two"></div>
+          <div class="art-dots" aria-hidden="true"></div>
+          <div class="week-blob">
+            <span class="week-cap">PREGNANCY WEEK</span>
+            <div class="week-number">35<span>周</span></div>
+            <span class="week-sub">整 · 离 37 周还有 14 天</span>
+            <svg class="blob-sprig" viewBox="0 0 110 130" aria-hidden="true"><path d="M55 128C56 85 54 52 55 19M55 84C41 76 30 64 25 46M55 67C70 58 81 43 84 24M55 47C45 43 39 34 36 25" fill="none" stroke="#98503E" stroke-width="2.2" stroke-linecap="round"/><path d="M25 46C10 45 4 32 8 22 22 22 28 32 25 46ZM84 24C85 10 96 3 106 4 104 17 96 24 84 24ZM36 25C25 21 22 10 26 3 36 8 39 16 36 25Z" fill="#6B9D83"/><circle cx="55" cy="17" r="7" fill="#FFF3DE"/></svg>
+          </div>
+          <div class="float-card float-top">
+            <span class="float-icon mint"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 3v4m8-4v4M4 10h16m-11 4 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><strong>36 周前</strong><small>完成基础装箱</small></span>
+          </div>
+          <div class="float-card float-bottom">
+            <span class="float-icon peach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Zm3 0V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><strong>三袋分装法</strong><small>证件随身 · 待产随手 · 恢复备用</small></span>
+          </div>
+          <span class="art-tag tag-one">证件</span><span class="art-tag tag-two">妈妈</span><span class="art-tag tag-three">宝宝</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKLIST -->
+    <section class="section checklist-section" id="checklist" aria-labelledby="checklistTitle">
+      <div class="container">
+        <div class="section-heading">
+          <p class="overline">THE CHECKLIST · 互动清单</p>
+          <h2 id="checklistTitle">该准备什么，一目了然</h2>
+          <p>按 6 大场景整理，共 <strong id="totalItemCount">61</strong> 项。清单里的数量是常见住院时长的<strong>参考区间</strong>，不是硬性标准；先问医院提供什么，再按实际住院天数和医生建议增减。</p>
+        </div>
+
+        <div class="overview-card" aria-label="准备进度总览">
+          <div class="overview-ring-wrap">
+            <div class="progress-ring" id="progressRing" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="核心准备度"><span class="ring-inner"><strong id="progressPct">0%</strong><small>核心准备度</small></span></div>
+          </div>
+          <div class="overview-main">
+            <p class="mini-cap">READINESS</p>
+            <h3 id="progressTitle">先装好证件与随身小包</h3>
+            <p id="progressHint">把身份证、医保卡、产检资料和手机充电用品集中放进一个防水袋，出发时拿上就走。</p>
+            <p class="overview-count"><strong id="checkedCount">0</strong> 项已备齐 <span>·</span> 核心共 <strong id="coreCount">45</strong> 项，另有 <strong id="optionalCount">16</strong> 项机动加分</p>
+          </div>
+          <div class="overview-stats">
+            <div class="stat stat-must"><span class="stat-dot"></span><div><small>必备</small><strong><b id="mustDone">0</b> / <span id="mustTotal">0</span></strong><em id="mustBar"><i style="width:0%"></i></em></div></div>
+            <div class="stat stat-rec"><span class="stat-dot"></span><div><small>建议</small><strong><b id="recDone">0</b> / <span id="recTotal">0</span></strong><em id="recBar"><i style="width:0%"></i></em></div></div>
+            <div class="stat stat-opt"><span class="stat-dot"></span><div><small>机动</small><strong><b id="optDone">0</b> / <span id="optTotal">0</span></strong><em id="optBar"><i style="width:0%"></i></em></div></div>
+          </div>
+        </div>
+        <p class="progress-rule"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v4m0-7v.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>核心准备度＝「必备＋建议」已完成比例。机动项按医院要求、分娩方式、季节与喂养选择决定，<strong>不必为了凑满进度而买</strong>。</span></p>
+
+        <div class="toolbar" aria-label="清单筛选工具">
+          <label class="search-box" for="searchInput">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="searchInput" type="search" placeholder="搜找物品，如：产褥垫、证件…" autocomplete="off">
+          </label>
+          <div class="status-filter" role="group" aria-label="按准备状态筛选">
+            <button type="button" class="filter-btn is-active" data-status="all" aria-pressed="true">全部</button>
+            <button type="button" class="filter-btn" data-status="todo" aria-pressed="false">未准备 <span id="todoCount">61</span></button>
+            <button type="button" class="filter-btn" data-status="done" aria-pressed="false">已备齐 <span id="doneCount">0</span></button>
+          </div>
+          <div class="toolbar-right">
+            <label class="priority-select" for="priorityFilter"><span>重要度</span><select id="priorityFilter"><option value="all">全部</option><option value="must">必备</option><option value="recommended">建议</option><option value="optional">机动</option></select></label>
+            <button type="button" class="icon-text-btn" id="printBtn" title="打印或保存为PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7v-6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="17" cy="12.5" r="1" fill="currentColor"/></svg><span>打印</span></button>
+          </div>
+        </div>
+
+        <div class="checklist-layout">
+          <aside class="category-panel" aria-label="清单分类">
+            <p class="panel-title">分类导航</p>
+            <div id="categoryNav" class="category-nav"></div>
+            <div class="panel-footer">
+              <button type="button" class="reset-btn" id="resetBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M10 11v5m4-5v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>重置全部勾选</span></button>
+            </div>
+          </aside>
+          <div class="checklist-main">
+            <div id="resultSummary" class="result-summary" aria-live="polite"></div>
+            <div id="itemsRoot"></div>
+            <div id="emptyState" class="empty-state" hidden>
+              <div class="empty-illustration"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="#FBEEE3"/><circle cx="36" cy="36" r="15" fill="none" stroke="#A65B46" stroke-width="3"/><path d="m48 48 13 13" stroke="#A65B46" stroke-width="3.2" stroke-linecap="round"/><path d="M30 36h12" stroke="#A65B46" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+              <h3>没有找到匹配的物品</h3><p>换个关键词，或把筛选恢复为“全部”。</p>
+              <button type="button" class="btn btn-soft" id="clearFiltersBtn">清除筛选</button>
+            </div>
+            <div class="completion-note" id="completionNote" hidden>
+              <span class="completion-flower" aria-hidden="true">✿</span><div><strong id="completionTitle">核心清单已备齐</strong><p id="completionText"></p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLOW -->
+    <section class="flow-section" id="flow" aria-labelledby="flowTitle">
+      <div class="container">
+        <div class="section-heading heading-light">
+          <p class="overline">HOW TO USE · 使用流程</p>
+          <h2 id="flowTitle">从这一周，到平安回家</h2>
+          <p>东西买对只是第一步，<strong>放对位置、知道什么时候用</strong>才更从容。建议把物品分成三袋，再把这五步发给陪产家人。</p>
+        </div>
+
+        <div class="bags-grid" aria-label="三袋分装法">
+          <article class="bag-card bag-go">
+            <div class="bag-top"><span class="bag-symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="13" width="32" height="26" rx="8" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M18 13V9h12v4M16 24h16M24 19v10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="bag-index">BAG 01</span></div>
+            <p class="bag-kicker">随身 · 一秒拿到</p><h3>证件小包</h3>
+            <p>防水文件袋装下双方身份证、医保卡、产检本与报告、用药清单、银行卡/少量现金，再放手机加长充电线。</p>
+            <ul><li>由准爸爸或陪产人背</li><li>进门先递资料，别放进行李箱底层</li></ul>
+          </article>
+          <article class="bag-card bag-labor">
+            <div class="bag-top"><span class="bag-symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 18h28l2 22H8l2-22Zm9 0v-4a5 5 0 0 1 10 0v4M18 27h12M20 32h8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="bag-index">BAG 02</span></div>
+            <p class="bag-kicker">待产 · 产房和住院都靠它</p><h3>待产箱</h3>
+            <p>放妈妈待产与住院用品、宝宝住院衣物与纸尿裤。用透明收纳袋再分“妈妈／宝宝／清洁”三个小包，贴标签更好找。</p>
+            <ul><li>放车内或待产室行李处</li><li>医院提供的物品从清单中划掉，不重复带</li></ul>
+          </article>
+          <article class="bag-card bag-home">
+            <div class="bag-top"><span class="bag-symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 24 24 9l17 15M12 21v18h10V28h4v11h10V21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="bag-index">BAG 03</span></div>
+            <p class="bag-kicker">恢复 · 出院和回家再用</p><h3>产后安心箱</h3>
+            <p>放产后加分用品、哺乳枕、宝宝出院包被、居家补给。不必全部带进病房，先留在车里或家中，需要时让家人取来。</p>
+            <ul><li>不必把所有居家用品都塞进医院</li><li>安全座椅装在车上即可，不用搬进病房</li></ul>
+          </article>
+        </div>
+
+        <div class="timeline-wrap">
+          <div class="timeline-title"><span class="tiny-line"></span><h3>五个时刻，照着做就好</h3><span class="tiny-line"></span></div>
+          <ol class="timeline">
+            <li class="step">
+              <div class="step-marker"><span>01</span></div>
+              <div class="step-card">
+                <div class="step-heading"><span class="step-when">现在 · 孕 35–36 周</span><h3>确认、清洗、装箱</h3></div>
+                <ul class="step-actions">
+                  <li><strong>先打电话问医院：</strong>确认产褥垫、卫生巾、婴儿衣物／纸尿裤等是否提供，入院要带哪些证件、是否需刀纸或无菌待产包、陪产和探视规则。</li>
+                  <li><strong>集中采购必备项：</strong>先按清单打勾盘点家里已有的，只补缺口。新生儿衣物、巾类按说明清洗晾干；不要一次性囤太多 NB 码纸尿裤。</li>
+                  <li><strong>三袋分装：</strong>证件小包放玄关显眼处；待产箱可放车内后备箱；产后与居家用品单独收纳。</li>
+                  <li><strong>安全座椅上车：</strong>按说明书正确安装在后排，学习调节安全带松紧，不把厚包被垫在安全带下。</li>
+                  <li><strong>对齐分工：</strong>把本页和医院电话发给陪产人，约定谁陪诊、谁备餐、谁夜间搭把手；高危妊娠或医生有特别安排者，按个体化计划提前入院。</li>
+                </ul>
+                <p class="step-use"><span>用到</span>联网清单全部 · 三袋分装 · 陪产方案</p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-marker"><span>02</span></div>
+              <div class="step-card">
+                <div class="step-heading"><span class="step-when">出发前 · 出现信号或医生安排入院</span><h3>先联系，再从容出门</h3></div>
+                <ul class="step-actions">
+                  <li><strong>先给产科／急诊打电话：</strong>说明“孕 35 周整”和现在的情况。35 周还未足月，规律宫缩、出血、流液或胎动异常不要在家等；严重情况直接拨打 120。</li>
+                  <li><strong>带上证件小包和待产箱：</strong>穿宽松、易脱换的衣服与防滑鞋；不要化浓妆、不要戴隐形眼镜，取下首饰。</li>
+                  <li><strong>陪产人做三件事：</strong>确认路线和急诊入口、带好手机充电用品、把剩余物品交给家人后补，不必一次搬上楼。</li>
+                  <li><strong>饮食与止痛药：</strong>先问医护是否可以进食、饮水及用药，尤其可能要手术或有妊娠糖尿病、高血压等情况，不自行口服药物。</li>
+                </ul>
+                <p class="step-use"><span>用到</span>证件小包 · 待产箱 · 手机与充电线 · 防滑鞋</p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-marker"><span>03</span></div>
+              <div class="step-card">
+                <div class="step-heading"><span class="step-when">待产中 · 待产室／病房</span><h3>把需求说清楚，把担心交出来</h3></div>
+                <ul class="step-actions">
+                  <li><strong>先交资料、再沟通偏好：</strong>把产检本、报告、用药与过敏清单交给医护；主动说出镇痛、陪伴等意愿，也理解分娩方案会随母婴情况调整。</li>
+                  <li><strong>按需取用：</strong>产褥垫铺床、卫生巾／安睡裤勤换；带吸管杯少量饮水，待产零食需经医护允许，不勉强吃。</li>
+                  <li><strong>陪产人做观察与记录：</strong>协助记录宫缩与医护交待，帮助呼吸放松；尊重妈妈对拍照录像的意见，不增加她的压力。</li>
+                  <li><strong>不比较、不硬扛：</strong>医护会按胎心、宫缩、产程等专业评估；疼痛难忍或心里害怕，直接告诉医护人员。</li>
+                </ul>
+                <p class="step-use"><span>用到</span>妈妈待产用品 · 产检资料 · 带吸管杯 · 润唇膏</p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-marker"><span>04</span></div>
+              <div class="step-card">
+                <div class="step-heading"><span class="step-when">分娩后 · 住院恢复的 2–4 天</span><h3>把护理交给团队，把休息当成正事</h3></div>
+                <ul class="step-actions">
+                  <li><strong>妈妈护理：</strong>恶露期勤换卫生巾／安睡裤、保持会阴清洁干燥；剖宫产伤口护理、下床时间、束腹带使用与进食都按医嘱，不自行过早用腹带。</li>
+                  <li><strong>喂养与泌乳：</strong>按需喂养，早接触、早吸吮（母婴情况允许时）。乳头疼痛、含接困难及时找护士或哺乳指导；不因一两句“奶不够”自行加奶粉，按医生评估决定。</li>
+                  <li><strong>宝宝安全照护：</strong>学会抱姿、拍嗝、换尿布；每次睡眠仰卧，放在平坦坚实的婴儿床内，床上不放枕头、毛绒玩具和松软厚被。</li>
+                  <li><strong>少量频繁、按需取用：</strong>NB码纸尿裤一天约8–12片、住院3天可先备30–50片；与陪产人轮换休息，探视少而精，接触宝宝前洗手。</li>
+                </ul>
+                <p class="step-use"><span>用到</span>待产箱妈妈与宝宝用品 · 产后护理 · 陪产人补给</p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-marker"><span>05</span></div>
+              <div class="step-card">
+                <div class="step-heading"><span class="step-when">出院前后 · 得到医生许可后</span><h3>检查三件事，再一起回家</h3></div>
+                <ul class="step-actions">
+                  <li><strong>确认出院事项：</strong>问清妈妈与宝宝的复诊时间、伤口／会阴护理、脐带护理、用药和需立即就医的症状；核对出院记录、出生医学证明办理指引、预防接种记录等资料。</li>
+                  <li><strong>宝宝座椅先检查：</strong>安全座椅适合新生儿体重身高并正确后向安装；乘车时调整好安全带，厚包被盖在外面或由成人看护，不能代替约束带。</li>
+                  <li><strong>妈妈与宝宝穿盖得当：</strong>妈妈穿宽松出院衣、防滑鞋；宝宝按天气穿连体衣或包被，不捂汗。回家后继续安全睡眠、按需喂养，居家用品按需取用。</li>
+                  <li><strong>回家后的支持：</strong>给妈妈准备温水与餐食，分担夜间照护；关注持续低落、绝望或伤害自己／宝宝的想法，及时告诉家人并寻求专业帮助。</li>
+                </ul>
+                <p class="step-use"><span>用到</span>出院衣物 · 宝宝包被 · 安全座椅 · 居家安心箱</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="ask-hospital">
+          <div class="ask-copy"><p class="overline">CALL THE HOSPITAL</p><h3>这 6 个问题，打给医院一次问清</h3><p>不同医院提供的物品差别很大。提前问清，能少买一半、也少带很多用不上的东西。</p></div>
+          <div class="question-grid">
+            <div class="question"><b>01</b><span>住院待产需要带哪些证件？是否需要提前预约／办理入院手续？</span></div>
+            <div class="question"><b>02</b><span>产褥垫、卫生巾、婴儿纸尿裤／衣物／包被，哪些医院会提供？有没有指定尺寸或品牌要求？</span></div>
+            <div class="question"><b>03</b><span>进产房或剖宫产需要单独准备什么？是否要求刀纸、无菌待产包或腹带？</span></div>
+            <div class="question"><b>04</b><span>陪产人数、探视、停车与陪护餐食怎么安排？产房是否允许带零食或功能饮料？</span></div>
+            <div class="question"><b>05</b><span>镇痛分娩如何申请？有妊娠期糖尿病、高血压或其他情况，是否需要提前入院？</span></div>
+            <div class="question"><b>06</b><span>出院办理、出生医学证明、宝宝首次复诊和产后复查分别怎么预约？紧急情况走哪个入口？</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RED FLAGS -->
+    <section class="section alerts-section" id="alerts" aria-labelledby="alertsTitle">
+      <div class="container">
+        <div class="alerts-shell">
+          <div class="alerts-intro">
+            <p class="overline alert-overline">KNOW THE SIGNS · 不要等</p>
+            <h2 id="alertsTitle">这些情况，<br>先联系医院。</h2>
+            <p>孕 35 周属于晚期早产阶段，宝宝随时可能提前来。比起“再观察一下”，<strong>及时联系产科或去急诊</strong>更稳妥；拿不准的时候，也请打电话询问。</p>
+            <div class="emergency-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s8-4.1 8-10V5l-8-3-8 3v6c0 5.9 8 10 8 10Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v5m0 3v.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>危及生命或严重情况：立即拨打 <b>120</b></span></div>
+            <div class="postpartum-card"><strong>生完宝宝后，也别放松观察</strong><p>产后出现<b>大量阴道出血</b>（如短时间内湿透大片卫生巾、持续大血块）、头晕心慌、剧烈腹痛、<b>发热 ≥38°C</b>、伤口红肿渗液、严重头痛或视物异常、胸痛气短、单腿肿痛，或情绪危机，都应及时联系医护或急诊。</p></div>
+          </div>
+          <div class="alerts-list">
+            <div class="alert-item"><span class="alert-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-3 3-5 5.4-5 8.5A5 5 0 0 0 12 16a5 5 0 0 0 5-4.5C17 8.4 15 6 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 21c2-2.6 4.3-4 7-4s5 1.4 7 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><strong>规律宫缩、腹痛、腰骶坠胀</strong><p>肚子一阵阵发紧发硬、疼痛或像来月经一样坠胀，尤其休息后不缓解。未足月不要等“疼到规律”，尽快联系产科。</p></div></div>
+            <div class="alert-item"><span class="alert-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 14.2a3 3 0 0 0 3 2.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><strong>阴道出血、流液或持续流水</strong><p>孕晚期出血、突然涌出或持续渗出清亮液体，都需立即评估；不要自行塞物、冲洗或等待。记下时间与大概量。</p></div></div>
+            <div class="alert-item"><span class="alert-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h3l2.2-5 3.3 10 2.5-5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><strong>胎动明显减少或与平时不同</strong><p>不要等、不要用家用胎心仪代替评估，也不要靠吃东西或喝糖水“催动”。按医院给胎动指导立即联系产科／急诊。</p></div></div>
+            <div class="alert-item"><span class="alert-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 17A5.5 5.5 0 0 1 8 6a6.4 6.4 0 0 1 12 1.7A4.8 4.8 0 0 1 18.5 17h-10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 20h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><div><strong>剧烈或持续头痛、视物模糊</strong><p>头痛越来越重、看东西模糊／闪光、突然脸或手明显肿胀，或上腹／右上腹疼痛、恶心呕吐，立即就医；也要留意胸闷、气短、心慌。</p></div></div>
+            <div class="alert-item"><span class="alert-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><div><strong>发热、严重腹痛、单腿肿痛等</strong><p>体温达到或超过 38°C、持续剧烈腹痛、严重头晕／晕厥、小腿单侧红肿热痛或排尿疼痛，都应及时就医。</p></div></div>
+            <div class="alert-item alert-mood"><span class="alert-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c-4.8-2.7-7.5-5.7-7.5-9.5a4.4 4.4 0 0 1 7.5-3 4.4 4.4 0 0 1 7.5 3c0 3.8-2.7 6.8-7.5 9.5Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><div><strong>情绪危机，也需要马上求助</strong><p>若出现伤害自己或宝宝的念头、极度绝望，或持续情绪低落影响进食睡眠，请立即告诉信任的人并联系产科、心理科或当地急救／心理援助热线。</p></div></div>
+          </div>
+        </div>
+        <p class="alerts-note">以上为一般性孕产期提醒，不能替代产科医生的个体化判断。若医院给了你专属的胎动计数方法、产前出血风险提示或急诊联系方式，请优先遵循；到达医院时主动告知“孕 35 周整”及具体症状。</p>
+      </div>
+    </section>
+
+    <!-- SOURCES -->
+    <section class="section sources-section" id="sources" aria-labelledby="sourcesTitle">
+      <div class="container sources-grid">
+        <div class="sources-copy">
+          <p class="overline">SOURCES & NOTES · 资料依据</p>
+          <h2 id="sourcesTitle">认真整理，也诚实标注边界</h2>
+          <p>这是一份为准父母准备的一般健康教育工具。待产物品参考以下公开发布的医疗机构清单；危险信号参考围产期警告症状与产科评估资料。数量区间为常见住院情境的整理建议，不是平台或医院标准。</p>
+          <div class="disclaimer-card"><strong>请记住三件事</strong><ul><li><b>以你的医院为准：</b>不同地区、医院甚至病区对刀纸、产褥垫、婴儿衣物、陪产规定都不同。</li><li><b>以你的医生为准：</b>前置胎盘、妊娠期高血压、糖尿病、多胎、瘢痕子宫等情况可能有专门的分娩计划。</li><li><b>不是诊断工具：</b>出现不适时，网站不能判断你和宝宝是否安全，请直接联系产科／急诊。</li></ul></div>
+        </div>
+        <div class="source-cards">
+          <a class="source-card" href="https://www.nhs.uk/best-start-in-life/pregnancy/preparing-for-labour-and-birth/hospital-bag-checklist/" target="_blank" rel="noopener noreferrer"><span class="source-badge">01</span><span><strong>NHS · Hospital bag checklist</strong><small>产妇、宝宝与陪产人的住院物品；建议提前准备的基础清单。</small><em>nhs.uk ↗</em></span></a>
+          <a class="source-card" href="https://medlineplus.gov/ency/patientinstructions/000543.htm" target="_blank" rel="noopener noreferrer"><span class="source-badge">02</span><span><strong>MedlinePlus · What to bring to your labor and delivery</strong><small>美国国家医学图书馆科普；妈妈、宝宝、陪产人及资料清单。</small><em>medlineplus.gov ↗</em></span></a>
+          <a class="source-card" href="https://mcpress.mayoclinic.org/pregnancy/preparing-for-delivery-having-a-plan-but-keeping-it-flexible/" target="_blank" rel="noopener noreferrer"><span class="source-badge">03</span><span><strong>Mayo Clinic Press · Preparing for delivery</strong><small>分娩计划、待产包实用建议、陪产支持与安全座椅。</small><em>mcpress.mayoclinic.org ↗</em></span></a>
+          <a class="source-card" href="http://www.msdmanuals.cn/professional/gynecology-and-obstetrics/approach-to-the-pregnant-woman-and-prenatal-care/evaluation-of-the-obstetric-patient" target="_blank" rel="noopener noreferrer"><span class="source-badge">04</span><span><strong>MSD 诊疗手册专业版 · 产科患者的评估</strong><small>需要联系产科医生的表现：出血、规律宫缩、流液、胎动异常等。</small><em>msdmanuals.cn ↗</em></span></a>
+          <a class="source-card" href="https://www.upmc.com/services/womens-health/services/obgyn/obstetrics/pregnancy/journey/third-trimester" target="_blank" rel="noopener noreferrer"><span class="source-badge">05</span><span><strong>UPMC · Third Trimester of Pregnancy</strong><small>孕晚期警告信号、分娩征兆与就医时机。</small><em>upmc.com ↗</em></span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><span class="brand-mark small" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 37.5C15.8 32.4 9.5 27.4 9.5 19.8A8.2 8.2 0 0 1 24 15a8.2 8.2 0 0 1 14.5 4.8c0 7.6-6.3 12.6-14.5 17.7Z" fill="#F6BEA4"/></svg></span><div><strong>待产小站</strong><p>给即将见面的你们，一份不慌不忙的准备。</p></div></div>
+      <p class="footer-meta">内容核对：2026-12-24 · 一般健康教育，不替代专业诊疗<br>勾选记录只保存在当前浏览器，不会上传到服务器。</p>
+    </div>
+    <div class="footer-bottom"><span>孕 35 周整 · 建议 36 周前完成基础装箱</span><a href="#top">回到顶部 ↑</a></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="reset-dialog" id="resetDialog" aria-labelledby="resetTitle">
+    <div class="dialog-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5m0 3v.3M10.3 3.8 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h3 id="resetTitle">要清空所有勾选吗？</h3>
+    <p>已备齐的 <strong id="resetCount">0</strong> 项记录都会清除，且无法恢复。物品清单本身不会删除。</p>
+    <div class="dialog-actions"><button type="button" class="btn btn-soft" id="cancelReset">先保留</button><button type="button" class="btn btn-danger" id="confirmReset">清空记录</button></div>
+  </dialog>
+  <script src="app.js" defer></script>
+</body>
+</html>
