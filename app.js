@@ -132,6 +132,8 @@
   let completed = new Set();
   let storageAvailable = true;
   let activeCategory = 'all';
+  let navHighlight = 'all';
+  let scrollSpyFrame = 0;
   let statusFilter = 'all';
   let priorityFilter = 'all';
   let searchQuery = '';
@@ -189,11 +191,62 @@
   function pct(done, total) { return total === 0 ? 0 : Math.round(done / total * 100); }
 
   function renderNavigation() {
-    const allButton = `<button type="button" class="cat-btn ${activeCategory === 'all' ? 'is-active' : ''}" data-cat="all" style="--cat-accent:#183C35;--cat-soft:#F1E9DA" aria-pressed="${activeCategory === 'all'}"><span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="m8 11 2.3 2.3L8 15.6m5-4.6h3m-3 4h3"/></svg></span><span class="cat-text"><strong>全部清单</strong></span><span class="cat-count">${completed.size}/${TOTAL}</span></button>`;
+    const selectedNav = activeCategory === 'all' ? navHighlight : activeCategory;
+    const activeAttrs = id => `${selectedNav === id ? 'is-active' : ''}" aria-pressed="${selectedNav === id}"${selectedNav === id ? ' aria-current="location"' : ''}`;
+    const allButton = `<button type="button" class="cat-btn ${activeAttrs('all')} data-cat="all" style="--cat-accent:#183C35;--cat-soft:#F1E9DA"><span class="cat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="m8 11 2.3 2.3L8 15.6m5-4.6h3m-3 4h3"/></svg></span><span class="cat-text"><strong>全部清单</strong></span><span class="cat-count">${completed.size}/${TOTAL}</span></button>`;
     els.categoryNav.innerHTML = allButton + CATEGORIES.map(cat => {
       const done = cat.items.filter(i => checked(i.id)).length;
-      return `<button type="button" class="cat-btn ${activeCategory === cat.id ? 'is-active' : ''}" data-cat="${cat.id}" style="--cat-accent:${cat.accent};--cat-soft:${cat.soft}" aria-pressed="${activeCategory === cat.id}"><span class="cat-ico">${ICONS[cat.icon]}</span><span class="cat-text"><strong>${escapeHtml(cat.nav)}</strong></span><span class="cat-count">${done}/${cat.items.length}</span></button>`;
+      return `<button type="button" class="cat-btn ${activeAttrs(cat.id)} data-cat="${cat.id}" style="--cat-accent:${cat.accent};--cat-soft:${cat.soft}"><span class="cat-ico">${ICONS[cat.icon]}</span><span class="cat-text"><strong>${escapeHtml(cat.nav)}</strong></span><span class="cat-count">${done}/${cat.items.length}</span></button>`;
     }).join('');
+    keepActiveNavVisible(selectedNav, 'auto');
+  }
+
+  // While the full list is shown, the dark active pill follows the section
+  // currently being read. On narrow screens the horizontal category strip
+  // also scrolls sideways so that the active pill stays in view.
+  function keepActiveNavVisible(id, behavior) {
+    if (!els.categoryNav || els.categoryNav.scrollWidth <= els.categoryNav.clientWidth + 1) return;
+    const button = els.categoryNav.querySelector(`.cat-btn[data-cat="${id}"]`);
+    if (!button) return;
+    const targetLeft = button.offsetLeft - (els.categoryNav.clientWidth - button.offsetWidth) / 2;
+    els.categoryNav.scrollTo({ left: Math.max(0, targetLeft), behavior });
+  }
+
+  function setNavHighlight(id) {
+    if (navHighlight === id) return;
+    navHighlight = id;
+    if (activeCategory !== 'all') return;
+    $$('.cat-btn', els.categoryNav).forEach(button => {
+      const on = button.dataset.cat === id;
+      button.classList.toggle('is-active', on);
+      button.setAttribute('aria-pressed', String(on));
+      if (on) button.setAttribute('aria-current', 'location'); else button.removeAttribute('aria-current');
+    });
+    keepActiveNavVisible(id, 'smooth');
+  }
+
+  function updateScrollSpy() {
+    if (activeCategory !== 'all') return;
+    const blocks = $$('.category-block', els.itemsRoot);
+    if (!blocks.length) { setNavHighlight('all'); return; }
+    // A section becomes current when its heading crosses the reading line
+    // just below the sticky header. Above the first section, "全部清单"
+    // stays highlighted.
+    const readingLine = Math.min(220, Math.max(140, window.innerHeight * 0.2));
+    let current = 'all';
+    for (const block of blocks) {
+      if (block.getBoundingClientRect().top <= readingLine) current = block.dataset.category;
+      else break;
+    }
+    setNavHighlight(current);
+  }
+
+  function queueScrollSpy() {
+    if (scrollSpyFrame) return;
+    scrollSpyFrame = window.requestAnimationFrame(() => {
+      scrollSpyFrame = 0;
+      updateScrollSpy();
+    });
   }
 
   function renderItem(item) {
@@ -259,6 +312,7 @@
       els.resultSummary.innerHTML = `<span>正在显示：<strong>${label}</strong>${filterBits.length ? ' · ' + filterBits.join(' · ') : ''}　共 ${visibleCount} 项</span><span class="legend"><span><i class="lg-must"></i>必备</span><span><i class="lg-rec"></i>建议</span><span><i class="lg-opt"></i>机动加分</span></span>`;
     }
     updateCounts();
+    updateScrollSpy();
   }
 
   function updateCounts() {
@@ -357,6 +411,7 @@
     }
     const activeButton = els.categoryNav.querySelector(`.cat-btn[data-cat="${next}"]`);
     if (activeButton) activeButton.focus({ preventScroll: true });
+    updateScrollSpy();
   });
 
   $$('.filter-btn').forEach(btn => btn.addEventListener('click', () => { statusFilter = btn.dataset.status; renderChecklist(false); }));
@@ -398,6 +453,8 @@
   });
 
   window.addEventListener('beforeprint', () => { clearFilters(); });
+  window.addEventListener('scroll', queueScrollSpy, { passive: true });
+  window.addEventListener('resize', queueScrollSpy, { passive: true });
 
   /* ---------- Boot ---------- */
   loadState();
