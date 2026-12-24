@@ -339,9 +339,24 @@
     const btn = event.target.closest('.cat-btn'); if (!btn) return;
     const next = btn.dataset.cat;
     if (activeCategory === next) return;
+    const previousScrollY = window.scrollY;
+    const previousScrollX = window.scrollX;
+    // Switching category changes how many cards are rendered. Clear any previous
+    // height reservation first so we measure the new natural document height.
+    els.itemsRoot.style.paddingBottom = '';
     activeCategory = next; renderNavigation(); renderChecklist(true);
-    const top = $('#checklist').getBoundingClientRect().top + window.scrollY - 82;
-    if (window.scrollY > top + 140) window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    // Never scroll the page to the checklist heading on category click.
+    // If the shorter category list reduces the document height below the
+    // current viewport position, reserve just enough space to keep the exact
+    // scroll offset. The reservation is removed on the next category switch.
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const missingHeight = previousScrollY - maxScroll;
+    if (missingHeight > 0) els.itemsRoot.style.paddingBottom = `${Math.ceil(missingHeight)}px`;
+    if (window.scrollY !== previousScrollY || window.scrollX !== previousScrollX) {
+      window.scrollTo({ top: previousScrollY, left: previousScrollX, behavior: 'instant' });
+    }
+    const activeButton = els.categoryNav.querySelector(`.cat-btn[data-cat="${next}"]`);
+    if (activeButton) activeButton.focus({ preventScroll: true });
   });
 
   $$('.filter-btn').forEach(btn => btn.addEventListener('click', () => { statusFilter = btn.dataset.status; renderChecklist(false); }));
